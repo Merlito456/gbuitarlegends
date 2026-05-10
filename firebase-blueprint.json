@@ -1,0 +1,32 @@
+{
+  "entities": {
+    "Song": {
+      "title": "Song",
+      "description": "A playable song in the game",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "youtubeUrl": { "type": "string" },
+        "youtubeId": { "type": "string" },
+        "charts": {
+          "type": "object",
+          "properties": {
+            "easy": { "type": "string" },
+            "normal": { "type": "string" },
+            "expert": { "type": "string" }
+          },
+          "required": ["easy", "normal", "expert"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "artist", "youtubeUrl", "youtubeId", "charts", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/songs/{songId}": {
+      "schema": "Song",
+      "description": "Collection of available songs"
+    }
+  }
+}
